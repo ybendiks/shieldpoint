@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShieldPoint Insurance Advisors — Carmel, Indiana</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0c1b2e;
+    --navy-mid: #152a45;
+    --navy-light: #1e3a5f;
+    --gold: #c9a84c;
+    --gold-light: #e4ca7a;
+    --cream: #f7f3eb;
+    --cream-dark: #ede7da;
+    --white: #ffffff;
+    --text-body: #3d4a5c;
+    --text-light: #8a95a5;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'Outfit', system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--text-body);
+    background: var(--cream);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ═══════════════════ NAV ═══════════════════ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4vw;
+    background: rgba(12, 27, 46, 0.92);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+    animation: slideDown 0.8s ease;
+  }
+  @keyframes slideDown { from { transform: translateY(-100%); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+  .logo {
+    display: flex; align-items: center; gap: 0.75rem;
+    text-decoration: none;
+  }
+  .logo-shield {
+    width: 38px; height: 42px;
+    fill: var(--gold);
+    filter: drop-shadow(0 0 8px rgba(201,168,76,0.3));
+  }
+  .logo-text {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .logo-text span { color: var(--gold); }
+
+  .nav-links { display: flex; align-items: center; gap: 2.5rem; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 0.8rem !important;
+    padding: 0.65rem 1.6rem;
+    border: 1.5px solid var(--gold) !important;
+    color: var(--gold) !important;
+    border-radius: 2px;
+    transition: all 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--navy) !important; }
+
+  /* ═══════════════════ HERO ═══════════════════ */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    background: var(--navy);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 20% 80%, rgba(30,58,95,0.5) 0%, transparent 60%);
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 8rem 4vw 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-left { animation: fadeUp 1s ease 0.3s both; }
+  @keyframes fadeUp { from { transform: translateY(40px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+  .hero-tagline {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-tagline::before {
+    content: '';
+    width: 32px; height: 1.5px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.12;
+    color: var(--white);
+    margin-bottom: 1.75rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 1rem 2.25rem;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: none; border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.3); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 1rem 2.25rem;
+    background: transparent;
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.5); }
+
+  /* Hero right — trust signals card */
+  .hero-right { animation: fadeUp 1s ease 0.6s both; }
+  .trust-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 2.5rem;
+    backdrop-filter: blur(10px);
+  }
+  .trust-card h3 {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 2rem;
+  }
+  .trust-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .trust-item:first-of-type { border-top: none; }
+  .trust-icon {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(201,168,76,0.12);
+    border-radius: 50%;
+  }
+  .trust-icon svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.8; }
+  .trust-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+  }
+  .trust-sub {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.5;
+  }
+
+  /* ═══════════════════ SERVICES ═══════════════════ */
+  .services {
+    padding: 7rem 4vw;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px; height: 1.5px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    color: var(--navy);
+    margin-bottom: 1rem;
+    max-width: 600px;
+  }
+  .section-desc {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 3.5rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .service-card {
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 4px;
+    padding: 2.25rem 1.75rem;
+    transition: all 0.4s;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(12,27,46,0.08); border-color: transparent; }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--cream);
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s;
+  }
+  .service-card:hover .service-icon { background: rgba(201,168,76,0.12); }
+  .service-icon svg { width: 22px; height: 22px; stroke: var(--navy); fill: none; stroke-width: 1.6; transition: stroke 0.3s; }
+  .service-card:hover .service-icon svg { stroke: var(--gold); }
+
+  .service-card h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+  .service-card p {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    line-height: 1.65;
+  }
+  .service-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    margin-top: 1.25rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    transition: gap 0.3s;
+  }
+  .service-link:hover { gap: 0.7rem; }
+  .service-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  /* ═══════════════════ WHY SECTION ═══════════════════ */
+  .why {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  .why::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.06), transparent 70%);
+  }
+  .why-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 7rem 4vw;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    position: relative; z-index: 2;
+  }
+  .why .section-label { color: var(--gold); }
+  .why .section-title { color: var(--white); }
+  .why .section-desc { color: rgba(255,255,255,0.5); margin-bottom: 2.5rem; }
+
+  .why-features { display: flex; flex-direction: column; gap: 1.5rem; }
+  .why-feature {
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .why-feature-num {
+    flex-shrink: 0;
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: rgba(201,168,76,0.25);
+    line-height: 1;
+    min-width: 36px;
+  }
+  .why-feature h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.35rem;
+  }
+  .why-feature p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.6;
+  }
+
+  /* Right column: quote widget */
+  .quote-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 2.75rem;
+  }
+  .quote-box h3 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .quote-box-sub {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 2rem;
+  }
+  .quote-type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .quote-type {
+    padding: 1rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .quote-type:hover, .quote-type.active {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+  .quote-type svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; stroke-width: 1.5; margin-bottom: 0.4rem; display: block; margin-left: auto; margin-right: auto; }
+  .quote-type span {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .quote-type:hover span, .quote-type.active span { color: var(--gold); }
+
+  .quote-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: none; border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .quote-btn:hover { background: var(--gold-light); }
+
+  /* ═══════════════════ FAITH STRIP ═══════════════════ */
+  .faith-strip {
+    padding: 4rem 4vw;
+    text-align: center;
+    background: var(--cream);
+    border-top: 1px solid var(--cream-dark);
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .faith-strip blockquote {
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-style: italic;
+    color: var(--navy);
+    max-width: 700px;
+    margin: 0 auto 1rem;
+    line-height: 1.5;
+  }
+  .faith-strip cite {
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ═══════════════════ FOOTER ═══════════════════ */
+  footer {
+    background: var(--navy);
+    padding: 4rem 4vw 2rem;
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-brand .logo-text { font-size: 1.15rem; }
+  .footer-brand p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.65;
+    margin-top: 1rem;
+    max-width: 300px;
+  }
+  .footer-col h4 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1.25rem;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    margin-bottom: 0.65rem;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.2);
+  }
+  .footer-bottom-links { display: flex; gap: 1.5rem; }
+  .footer-bottom-links a {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.2);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-bottom-links a:hover { color: rgba(255,255,255,0.5); }
+
+  /* ═══════════════════ RESPONSIVE ═══════════════════ */
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .why-inner { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .nav-links a:not(.nav-cta) { display: none; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .quote-type-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav>
+  <a href="#" class="logo">
+    <svg class="logo-shield" viewBox="0 0 38 42" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19 1L3 8v12c0 11.1 6.8 18.4 16 21 9.2-2.6 16-9.9 16-21V8L19 1z" fill="currentColor" opacity="0.15" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M19 10l-8 4v6c0 5.5 3.4 9.2 8 10.5 4.6-1.3 8-5 8-10.5v-6l-8-4z" fill="currentColor" opacity="0.5"/>
+    </svg>
+    <div class="logo-text">Shield<span>Point</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Auto</a>
+    <a href="#">Commercial</a>
+    <a href="#">Life</a>
+    <a href="#">About</a>
+    <a href="#" class="nav-cta">Get a Quote</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-tagline">Carmel, Indiana</div>
+      <h1>Protect what you've built. <em>Plan for what's next.</em></h1>
+      <p class="hero-desc">ShieldPoint is an independent insurance advisory in Carmel, Indiana — built on faith, guided by relationships, and designed to give you clarity over complexity.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">
+          Compare Quotes
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.81.36 1.6.68 2.34a2 2 0 01-.45 2.11L8.09 9.41a16 16 0 006.5 6.5l1.24-1.24a2 2 0 012.11-.45c.74.32 1.53.55 2.34.68a2 2 0 011.72 2.01z"/></svg>
+          317.690.6465
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="trust-card">
+        <h3>Why ShieldPoint</h3>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="trust-label">Independent & Unbiased</div>
+            <div class="trust-sub">We work for you — not the carriers. Access to multiple trusted providers.</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+          </div>
+          <div>
+            <div class="trust-label">Relationships, Not Transactions</div>
+            <div class="trust-sub">Your advisor, your guide, your partner for the long term.</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <div class="trust-label">Guided by Faith</div>
+            <div class="trust-sub">Built on integrity, stewardship, and a commitment to doing what's right.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SERVICES ═══════════════════ -->
+<section class="services">
+  <div class="section-label">Coverage</div>
+  <h2 class="section-title">Protection tailored to every stage of your life</h2>
+  <p class="section-desc">From your first car to your family home to the business you're building — we design coverage around your reality, not a template.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="1"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      </div>
+      <h3>Home Insurance</h3>
+      <p>Your home is where your legacy begins. We protect the structure, the contents, and the life inside it.</p>
+      <a href="#" class="service-link">Learn more <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17h-2v-6l2-5h9l4 5h3v6h-2M5 6h9"/></svg>
+      </div>
+      <h3>Auto Insurance</h3>
+      <p>Whether it's Carmel's roundabouts or Indiana's country roads, drive with real confidence and compliant coverage.</p>
+      <a href="#" class="service-link">Learn more <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3>Commercial</h3>
+      <p>From startups to established firms — liability, property, cyber, workers' comp — customized to your operation.</p>
+      <a href="#" class="service-link">Learn more <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </div>
+      <h3>Life Insurance</h3>
+      <p>Term, whole, universal. The cornerstone of your financial strategy and lasting commitment to those you love.</p>
+      <a href="#" class="service-link">Learn more <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ WHY / QUOTE ═══════════════════ -->
+<section class="why">
+  <div class="why-inner">
+    <div>
+      <div class="section-label">Our Approach</div>
+      <h2 class="section-title">Insurance should be simple. We make it that way.</h2>
+      <p class="section-desc">Indiana has specific requirements — from mandated auto coverage to lender-required home insurance. We handle the complexity so you don't have to.</p>
+
+      <div class="why-features">
+        <div class="why-feature">
+          <div class="why-feature-num">01</div>
+          <div>
+            <h4>Compare — Don't Settle</h4>
+            <p>Our online rating tool lets you compare home, condo, renters, and auto quotes side by side from multiple carriers.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-num">02</div>
+          <div>
+            <h4>Customized, Not Cookie-Cutter</h4>
+            <p>Every policy is tailored to your specific needs, priorities, and life stage — not just your budget.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-num">03</div>
+          <div>
+            <h4>An Advisor for the Long Haul</h4>
+            <p>We don't disappear after the sale. ShieldPoint grows with you, adjusting coverage as your life evolves.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="quote-box">
+        <h3>Get Your Quote</h3>
+        <p class="quote-box-sub">Select a coverage type to get started.</p>
+        <div class="quote-type-grid">
+          <div class="quote-type active" onclick="selectType(this)">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="1"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <span>Home</span>
+          </div>
+          <div class="quote-type" onclick="selectType(this)">
+            <svg viewBox="0 0 24 24"><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17h-2v-6l2-5h9l4 5h3v6h-2"/></svg>
+            <span>Auto</span>
+          </div>
+          <div class="quote-type" onclick="selectType(this)">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            <span>Business</span>
+          </div>
+          <div class="quote-type" onclick="selectType(this)">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            <span>Life</span>
+          </div>
+        </div>
+        <button class="quote-btn">Compare Quotes Now →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FAITH STRIP ═══════════════════ -->
+<section class="faith-strip">
+  <blockquote>"Guided by faith. Built on trust."</blockquote>
+  <cite>ShieldPoint Insurance Advisors — Carmel, Indiana</cite>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-text">Shield<span style="color:var(--gold)">Point</span></div>
+      <p>Independent insurance advisory serving individuals, families, and businesses across Indiana. Your trusted partner in protecting what matters most.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Coverage</h4>
+      <a href="#">Home Insurance</a>
+      <a href="#">Auto Insurance</a>
+      <a href="#">Commercial</a>
+      <a href="#">Life Insurance</a>
+      <a href="#">Renters & Condo</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About ShieldPoint</a>
+      <a href="#">Our Approach</a>
+      <a href="#">Careers</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get in Touch</h4>
+      <a href="#">317.690.6465</a>
+      <a href="#">1125 Hillcrest Dr</a>
+      <a href="#">Carmel, IN 46032</a>
+      <a href="#">Get a Quote</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 ShieldPoint Insurance Advisors. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function selectType(el) {
+  document.querySelectorAll('.quote-type').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+
+</body>
+</html>

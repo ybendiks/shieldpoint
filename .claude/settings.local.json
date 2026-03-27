@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx vercel:*)",
+      "Bash(VERCEL_ORG_ID=team_zH70khXtpVcx2KptDbxHzotR npx vercel:*)",
+      "Bash(vercel:*)",
+      "Bash(curl:*)"
+    ]
+  }
+}
